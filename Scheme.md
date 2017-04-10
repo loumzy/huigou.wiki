@@ -129,7 +129,7 @@
         **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
 
           scheme: huigou://my/draw-jifenbao
-          webapp: webapp/my/drawjifenbao.html //默认对应的webapp页面
+          webapp: webapp/my/draw-jifenbao.html //默认对应的webapp页面
 
     - drawcash  打开提取现金页面
 
