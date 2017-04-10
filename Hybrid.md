@@ -197,8 +197,8 @@ _.requestHybrid({
         type: 'h5'|'native' //选择使用 native 还是 h5 打开页面
         webapp : 'webapp/home/taobaosearch.html' //替换默认的webapp地址,（可以选）
         params: {
-            'a': 'a'
-            'b': 'b'
+            a: 'a'
+            b: 'b'
          }// 对应于 scheme 中的参数部分
     }
 
