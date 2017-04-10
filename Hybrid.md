@@ -25,7 +25,30 @@ _.requestHybrid({
     }
 })
 
+
+/*
+native 调用样式
+*/
+_.requestHybrid({
+    tagname: 'forward',
+    param: {
+        topage: 'home/taobao-search' // scheme 去掉 'huigou://'
+        type: 'native' 
+        params: {
+            a: 'a'
+            b: 'b'
+         }// 对应于 scheme 中的参数部分
+        animate: 'push'
+    }
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }
+})
+
 ```
+
 
 
 ## header 组件
@@ -179,33 +202,5 @@ _.requestHybrid({
 _.requestHybrid({
     tagname: 'checkver'
 });
-
-```
-
-## 调用 scheme 
-调用 scheme 进行页面跳转
-
-```javascript
-/*
-scheme 为调用 scheme 参数
-*/
-
-_.requestHybrid({
-    tagname: 'scheme',
-    param: {
-        scheme: 'huigou://home/taobao-search'
-        type: 'h5'|'native' //选择使用 native 还是 h5 打开页面
-        webapp : 'webapp/home/taobaosearch.html' //替换默认的webapp地址,（可以选）
-        params: {
-            a: 'a'
-            b: 'b'
-         }// 对应于 scheme 中的参数部分
-    }
-
-    callback: function (data) {
-        scope.hideLoading();
-        scope.$('.js-content').html(JSON.stringify(data));
-    }
-})
 
 ```
