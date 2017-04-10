@@ -1,0 +1,183 @@
+## forword 
+控制页面之间的跳转，已经相应的页面跳转动画
+
+```javascript
+/*
+forward跳转基本使用
+type取值为h5||native
+topage为将要跳转的页面
+如果是H5,要求topage为一个完整的url;如果是native
+topage要求是native同事告诉h5的字符串,点击就能跳转到对应native页面
+hasnavigation为跳转后是否需要导航条,true为显示,false不显示,不传就为true
+animate为动画参数,可以没有该字段,可以取值为:
+none: 没有动画
+push: 新页面左进,旧页面左出
+pop: 旧页面右出,新页面右进,
+present: 新页面从下面进来(这种时候页面默认从下面出去)
+*/
+
+_.requestHybrid({
+    tagname: 'forward',
+    param: {
+        topage: 'http://www.tbxzs.com',
+        type: 'h5',
+        animate: 'push'
+    }
+})
+
+```
+
+
+## header 组件
+控制导航栏的标题、左右按钮（图片，事件）、已经显示和隐藏
+
+```javascript
+/*
+header是否展示
+display: true||false,true展示||false隐藏
+animate: true||false,true为有动画 ||false为没有动画
+*/
+_.requestHybrid({
+    tagname: 'showheader',
+    param: {
+        display: true,
+        animate: true
+    }
+});
+
+/*
+更新header
+left与right参数说明:
+left与right为一个数组,每个项目为一个对象
+tagname是每个按钮的标志,一定要存在,且不能重复,Native需要对特定tagname设置图标
+icon为图标,为一个url地址,可以没有
+value如果设置了value便显示为文字,不设置便显示tagbname对应图标
+callback为点击时候执行的回调
+*/
+/*
+title为一个对象,包含参数:
+tagname暂时为title,如果以后title有其它表现形式
+title为字符串,主标题,必须设置
+subtitle为字符串,可以为空,设置了就具有子标题
+callback点击标题的时候执行的回调,可以为空
+lefticon,righticon为标题左右图标,为一个url地址
+ */
+_.requestHybrid({
+    tagname: 'updateheader',
+    left: [
+        {
+            tagname: 'back',
+            icon: '...',
+            callback: function () {
+                this.showToast('图标读取线上资源');
+            }
+        }
+    ],
+    title: {
+        tagname: 'title',
+        title: 'title',
+        subtitle: '',
+        lefticon : '',
+        righticon : '',
+        callback: function(){}
+    },
+    right: [
+        {
+            tagname: 'search',
+            icon: '...',
+            callback: function () {
+                this.showToast('图标读取线上资源');
+            }
+        }
+    ]
+});
+
+```
+
+## 数据请求
+用来通过 api 和服务器交互，获取数据
+
+```javascript
+/*
+一 、native 会根据提供的接口，（目前只支持 host 为 api.tbxzs.com）
+   1. 支持：native 会替换并处理用户信息及签名 sign 然后做进入下一步
+   2. 不支持：返回错误信息 ‘该 host 不符合 native 处理要求，请走 ajax 请求’
+
+二、如果接口支持，会检查用户信息
+   如果用户没有登录，返回错误信息，”用户没有登录“，如果登录，继续下一步
+
+三、检查参数信息
+   如果参数格式化错误，返回错误信息 “参数不正确”
+
+四、请求数据
+   如果网络错误，返回错误信息
+   如果请求成功，返回服务端返回的信息（获取数据成功、或者服务端返回的错误信息）
+*/
+_.requestHybrid({
+    tagname: 'put',
+    param: {
+        url: 'https://api.tbxzs.com/v3/member/info',
+        param: {
+              'uid': 'uid', //uid 是字符串既可，native 会做替换
+              'member_info': member_info,
+              'sign': 'uid,member_info,token' //sign ，提供参加 sign 对应的参数，先后顺序要与接口 md5 的顺序相同，native根据顺序组合，然后做签名           
+        }
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }
+});
+
+```
+
+## 拉取增量包
+提前下载 webapp 的网页、js、css 等文件
+
+```javascript
+
+/*
+ 用户点击系统会回到首页,并且准备拉取更新
+ API端需要读取，获取版本状态:http://m.tbxzs.com/webapp/hybrid_ver.json
+ {
+    "errcode": 0,
+    "data": [
+        {
+            "channel": "blade",
+            "version": "1.0.0",
+            "src": "http://m.tbxzs.com/webapp/blade.zip"
+        },
+        {
+            "channel": "static",
+            "version": "1.0.0",
+            "src": "http://m.tbxzs.com/webapp/static.zip"
+        },
+        {
+            "channel": "demo",
+            "version": "1.0.0",
+            "src": "http://m.tbxzs.com/webapp/demo.zip"
+        }
+    ]
+}
+返回信息给接口，https://api.tbxzs.com/v3/webapp/latest_version
+
+ 只要远端版本号比Native存的版本大,便会拉取对应频道压缩包做更新:
+ http://m.tbxzs.com/webapp/blade.zip
+ http://m.tbxzs.com/webapp/static.zip
+ http://m.tbxzs.com/webapp/demo.zip
+
+ 随着业务的增加，可以添加新的模块，比如增加登录注册模块
+    {
+        "channel": "login",
+        "version": "1.0.0",
+        "src": "http://m.tbxzs.com/webapp/login.zip"
+     }
+ */
+
+//拉取更新包
+_.requestHybrid({
+    tagname: 'checkver'
+});
+
+```
