@@ -317,14 +317,14 @@
 
 - 升级
 
-      **对应scheme**
+    **对应scheme**
 
         检查升级 安卓会调用 bugly 的检查升级接口，苹果的会调用检查更新接口，调用后会弹出相应的更新提示
         scheme: huigou://check-update
 
     ---
 
-      **返回数据**
+    **返回数据**
 
         callback: {
             "status" : "success" //or "error"
