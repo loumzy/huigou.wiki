@@ -180,58 +180,62 @@
 
 ### 打开普通网页
 
+- 普通网页
     
-  **使用杂化 web 打开网址，对应scheme**
+    **使用杂化 web 打开网址，对应scheme**
 
-    scheme: huigou://hybridweb
+      scheme: huigou://hybridweb
 
-  ---
+    ---
 
-  **可以传递的参数**
+    **可以传递的参数**
     
-    params: {
-        "url": "https%3a%2f%2fm.tbxzs.com%2fwebapp%2fmy%2fdrawlist.html%3fa%3da%26b%3db%26c%3dc"
-    }
+      params: {
+          "url": "https%3a%2f%2fm.tbxzs.com%2fwebapp%2fmy%2fdrawlist.html%3fa%3da%26b%3db%26c%3dc"
+      }
 
-  ---
+    ---
 
-  **返回数据**
+    **返回数据**
 
-    callback: {
-        "status" : "success" //or "error"
-        "code"   : "1"       // -1 打开页面失败
-        "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-    }
+      callback: {
+          "status" : "success" //or "error"
+          "code"   : "1"       // -1 打开页面失败
+          "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
+      }
+
 
 ### 使用百川打开商品或页面
 
-  **使用杂化 百川打开商品，对应scheme**
+- 百川打开商品
 
-    调用 百川打开网页， url 和 itemid 至少提供一个，否则提示错误
-    scheme: huigou://baichuanweb
+    **使用 百川打开商品，对应scheme**
 
-  ---
+        调用 百川打开网页， url 和 itemid 至少提供一个，否则提示错误
+        scheme: huigou://baichuanweb
 
-  **可以传递的参数**
+    ---
 
-    params: {
-        "url": url //需要使用百川的打开页面的网址, 如果没有网址，留空
-        "itemid" : itemid //使用百川打开商品ID对应的商品页面，如果没有id 留空
-        "param" : {
-            "rate": "rate"
-            "s"   : "325"//超级返的特征码
-         }//对应的参数，如 isv_code 参数
-    }
+    **可以传递的参数**
 
-  ---
+        params: {
+            "url": url //需要使用百川的打开页面的网址, 如果没有网址，留空
+            "itemid" : itemid //使用百川打开商品ID对应的商品页面，如果没有id 留空
+            "param" : {
+                "rate": "rate"
+                "s"   : "325"//超级返的特征码
+             }//对应的参数，如 isv_code 参数
+        }
 
-  **返回数据**
+    ---
 
-    callback: {
-        "status" : "success" //or "error"
-        "code"   : "1"       // -1 打开页面失败 | -2 参数不正确
-        "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回|  url、itemid 必须又一个不为空
-    }
+    **返回数据**
+
+        callback: {
+            "status" : "success" //or "error"
+            "code"   : "1"       // -1 打开页面失败 | -2 参数不正确
+            "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回|  url、itemid 必须又一个不为空
+        }
 
 ## 使用 scheme 调用接口
 
@@ -244,16 +248,16 @@
       调用阿里百川的淘宝授权接口，只能用在百川内部（如切换百川当前的淘宝账号），不能用来作为账户登录
       scheme: huigou://baichuan/taobao-login
 
-  ---
+    ---
 
-  **返回数据**
+    **返回数据**
 
-     callback: {
-          "status" : "success" //or "error"
-          "code"   : "1"       // -1 调用 scheme 失败 | 百川授权的 code
-          "msg"    : "调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 百川授权的 msg
-          "data"   : "百川返回的数据"
-      }
+       callback: {
+            "status" : "success" //or "error"
+            "code"   : "1"       // -1 调用 scheme 失败 | 百川授权的 code
+            "msg"    : "调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 百川授权的 msg
+            "data"   : "百川返回的数据"
+        }
       
 - 调用 QQ 登录授权
 
@@ -262,16 +266,16 @@
       调用qq的授权登录接口
       scheme: huigou://login/qq-login
 
-  ---
+    ---
 
-  **返回数据**
+    **返回数据**
 
-      callback: {
-          "status" : "success" //or "error"
-          "code"   : "1"       // -1 调用 scheme 失败 | QQ 授权的 code
-          "msg"    : "调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | QQ授权的 msg
-          "data"   : "QQ授权返回的数据"
-      }
+        callback: {
+            "status" : "success" //or "error"
+            "code"   : "1"       // -1 调用 scheme 失败 | QQ 授权的 code
+            "msg"    : "调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | QQ授权的 msg
+            "data"   : "QQ授权返回的数据"
+        }
 
 - 调用微信登录授权（目前还没有集成）
 
@@ -280,16 +284,16 @@
       调用微信的授权登录接口
       scheme: huigou://login/weixin-login
 
-  ---
+    ---
 
-  **返回数据**
+    **返回数据**
 
-      callback: {
-          "status" : "success" //or "error"
-          "code"   : "1"       // -1 调用 scheme 失败  | 微信授权的 code
-          "msg"    : "调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 微信授权的 msg
-          "data"   : "微信授权返回的数据"
-      }
+        callback: {
+            "status" : "success" //or "error"
+            "code"   : "1"       // -1 调用 scheme 失败  | 微信授权的 code
+            "msg"    : "调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 微信授权的 msg
+            "data"   : "微信授权返回的数据"
+        }
 
 - 调用淘宝登录授权（目前还没有集成）
 
@@ -298,9 +302,9 @@
       调用淘宝的授权登录接口
       scheme: huigou://login/taobao-login
 
-  ---
+    ---
 
-  **返回数据**
+    **返回数据**
 
       callback: {
           "status" : "success" //or "error"
@@ -311,17 +315,19 @@
 
 ### 检查升级
 
-  **对应scheme**
+- 升级
 
-      检查升级 安卓会调用 bugly 的检查升级接口，苹果的会调用检查更新接口，调用后会弹出相应的更新提示
-      scheme: huigou://check-update
+      **对应scheme**
 
-  ---
+        检查升级 安卓会调用 bugly 的检查升级接口，苹果的会调用检查更新接口，调用后会弹出相应的更新提示
+        scheme: huigou://check-update
 
-  **返回数据**
+    ---
 
-      callback: {
-          "status" : "success" //or "error"
-          "code"   : "1"       // -1 调用shceme 失败，不能识别的 | -2  已经是最新版本，需要更新
-          "msg"    : "有新版本，已启动更新提示" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 此版本已经是最新版本，需要更新
-      }
+      **返回数据**
+
+        callback: {
+            "status" : "success" //or "error"
+            "code"   : "1"       // -1 调用shceme 失败，不能识别的 | -2  已经是最新版本，需要更新
+            "msg"    : "有新版本，已启动更新提示" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 此版本已经是最新版本，需要更新
+        }
