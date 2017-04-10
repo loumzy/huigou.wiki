@@ -29,7 +29,7 @@
           callback: {
               "status" : "success" //or "error"
               "code"   : "1"       // -1 打开页面失败 
-              "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 
+              "data"   : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 
           }
 
       ---
@@ -184,7 +184,7 @@
     
     **使用杂化 web 打开网址，对应scheme**
 
-      scheme: huigou://hybridweb
+      scheme: huigou://hybrid-web
 
     ---
 
@@ -201,7 +201,7 @@
       callback: {
           "status" : "success" //or "error"
           "code"   : "1"       // -1 打开页面失败
-          "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
+          "data"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
       }
 
 
@@ -212,7 +212,7 @@
     **使用 百川打开商品，对应scheme**
 
         调用 百川打开网页， url 和 itemid 至少提供一个，否则提示错误
-        scheme: huigou://baichuanweb
+        scheme: huigou://baichuan-web
 
     ---
 
@@ -234,7 +234,7 @@
         callback: {
             "status" : "success" //or "error"
             "code"   : "1"       // -1 打开页面失败 | -2 参数不正确
-            "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回|  url、itemid 必须又一个不为空
+            "data"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回|  url、itemid 必须又一个不为空
         }
 
 ## 使用 scheme 调用接口
@@ -255,8 +255,7 @@
        callback: {
             "status" : "success" //or "error"
             "code"   : "1"       // -1 调用 scheme 失败 | 百川授权的 code
-            "msg"    : "调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 百川授权的 msg
-            "data"   : "百川返回的数据"
+            "data"   : 调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 百川返回的数据
         }
       
 - 调用 QQ 登录授权
@@ -273,8 +272,7 @@
         callback: {
             "status" : "success" //or "error"
             "code"   : "1"       // -1 调用 scheme 失败 | QQ 授权的 code
-            "msg"    : "调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | QQ授权的 msg
-            "data"   : "QQ授权返回的数据"
+            "data"    : "调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | QQ授权返回的数据
         }
 
 - 调用微信登录授权（目前还没有集成）
@@ -291,8 +289,7 @@
         callback: {
             "status" : "success" //or "error"
             "code"   : "1"       // -1 调用 scheme 失败  | 微信授权的 code
-            "msg"    : "调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 微信授权的 msg
-            "data"   : "微信授权返回的数据"
+            "data"    : "调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 微信授权返回的数据
         }
 
 - 调用淘宝登录授权（目前还没有集成）
@@ -309,8 +306,7 @@
       callback: {
           "status" : "success" //or "error"
           "code"   : "1"       // -1 调用 scheme 失败 | 淘宝授权的 code
-          "msg"    : "调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 淘宝授权的 msg
-          "data"   : "淘宝授权返回的数据"
+          "data"    : "调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 淘宝授权返回的数据
       }
 
 ### 检查升级
@@ -329,5 +325,5 @@
         callback: {
             "status" : "success" //or "error"
             "code"   : "1"       // -1 调用shceme 失败，不能识别的 | -2  已经是最新版本，需要更新
-            "msg"    : "有新版本，已启动更新提示" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 此版本已经是最新版本，需要更新
+            "data"    : "有新版本，已启动更新提示" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 此版本已经是最新版本，需要更新
         }
