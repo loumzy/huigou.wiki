@@ -50,14 +50,10 @@
 
     - mallsearch 打开商城搜索页面
 
-        **scheme 及对应的 webapp 默认页面**
+        **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
 
           scheme: huigou://fanli/mall-search
           webapp: webapp/fanli/mall-search.html //默认对应的webapp页面，客户端打包时会默认存储的地址
-
-        **可以传递的参数及返回值 同上……**
-
-      ---
 
 + **cart**  *购物车* 淘宝购物页面
 
@@ -66,236 +62,141 @@
 
     - setting 打开系统设置页面
 
-        **scheme 及对应的 webapp 默认页面**
+        **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
 
           scheme: huigou://my/setting
           webapp: webapp/my/setting.html //默认对应的webapp页面，客户端打包时会默认存储的地址
 
-      ---
-
-        **可以传递的参数及返回值 同上**
-
 
     - account  打开个人中心页面
           
+        **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
+
           scheme: huigou://my/account
           webapp: webapp/my/account.html //默认对应的webapp页面
-          params: {
-              "type": "h5"|"native" //使用 native 还是 h5 打开页面
-              "webapp" : "webapp/my/account.html" //是否替换默认的webapp地址
-          }
-          callback: {
-              "status" : "success" //or "error"
-              "code"   : "1"       // -1 打开页面失败
-              "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-          }
 
         - avatar 打开修改头像页面
 
+            **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
+
               scheme: huigou://my/account/avatar
               webapp: webapp/my/account/avatar.html //默认对应的webapp页面
-              params: {
-                  "type": "h5"|"native" //使用 native 还是 h5 打开页面
-                  "webapp" : "webapp/my/account/avatar.html" //是否替换默认的webapp地址
-              }
-              callback: {
-                  "status" : "success" //or "error"
-                  "code"   : "1"       // -1 打开页面失败
-                  "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-              }
 
         - nickname 打开修改用户昵称页面
 
-              
+            **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
+
               scheme: huigou://my/account/nickname
               webapp: webapp/my/account/nickname.html //默认对应的webapp页面
-              params: {
-                  "type": "h5"|"native" //使用 native 还是 h5 打开页面
-                  "webapp" : "webapp/my/account/nickname.html" //是否替换默认的webapp地址
-              }
-              callback: {
-                  "status" : "success" //or "error"
-                  "code"   : "1"       // -1 打开页面失败
-                  "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-              }
 
         - realname 打开修改用户真实姓名页面
 
+            **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
+
               scheme: huigou://my/account/realname
               webapp: webapp/my/account/realname.html //默认对应的webapp页面
-              params: {
-                  "type": "h5"|"native" //使用 native 还是 h5 打开页面
-                  "webapp" : "webapp/my/account/realname.html" //是否替换默认的webapp地址
-              }
-              callback: {
-                  "status" : "success" //or "error"
-                  "code"   : "1"       // -1 打开页面失败
-                  "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-              }
 
         - sex  打开修改用户性别页面
 
+            **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
               
               scheme: huigou://my/account/sex
               webapp: webapp/my/account/sex.html //默认对应的webapp页面
-              params: {
-                  "type": "h5"|"native" //使用 native 还是 h5 打开页面
-                  "webapp" : "webapp/my/account/sex.html" //是否替换默认的webapp地址
-              }
-              callback: {
-                  "status" : "success" //or "error"
-                  "code"   : "1"       // -1 打开页面失败
-                  "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-              }
 
         - alipay  打开修改用户支付宝页面
 
+            **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
+
               scheme: huigou://my/account/alipay
               webapp: webapp/my/account/alipay.html //默认对应的webapp页面
-              params: {
-                  "type": "h5"|"native" //使用 native 还是 h5 打开页面
-                  "webapp" : "webapp/my/account/alipay.html" //是否替换默认的webapp地址
-              }
-              callback: {
-                  "status" : "success" //or "error"
-                  "code"   : "1"       // -1 打开页面失败
-                  "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-              }
 
         - mobile  打开修改用户手机号页面
 
+            **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
+
               scheme: huigou://home/mobile
               webapp: webapp/my/account/mobile.html //默认对应的webapp页面
-              params: {
-                  "type": "h5"|"native" //使用 native 还是 h5 打开页面
-                  "webapp" : "webapp/my/account/mobile.html" //是否替换默认的webapp地址
-              }
-              callback: {
-                  "status" : "success" //or "error"
-                  "code"   : "1"       // -1 打开页面失败）
-                  "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-              }
 
         - password  打开修改用户密码页面
 
+            **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
+
               scheme: huigou://my/account/password
               webapp: webapp/my/account/password.html //默认对应的webapp页面
-              params: {
-                  "type": "h5"|"native" //使用 native 还是 h5 打开页面
-                  "webapp" : "webapp/my/account/password.html" //是否替换默认的webapp地址
-              }
-              callback: {
-                  "status" : "success" //or "error"
-                  "code"   : "1"       // -1 打开页面失败
-                  "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-              }
 
     - drawjifenbao  打开提取集分宝页面
 
+        **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
+
           scheme: huigou://my/draw-jifenbao
           webapp: webapp/my/drawjifenbao.html //默认对应的webapp页面
-          params: {
-              "type": "h5"|"native" //使用 native 还是 h5 打开页面
-              "webapp" : "webapp/my/drawjifenbao.html" //是否替换默认的webapp地址
-          }
-          callback: {
-              "status" : "success" //or "error"
-              "code"   : "1"       // -1 打开页面失败
-              "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-          }
 
     - drawcash  打开提取现金页面
 
+        **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
+
           scheme: huigou://my/draw-cash
           webapp: webapp/my/draw-cash.html //默认对应的webapp页面
-          params: {
-              "type": "h5"|"native" //使用 native 还是 h5 打开页面
-              "webapp" : "webapp/my/drawjifenbao.html" //是否替换默认的webapp地址
-          }
-          callback: {
-              "status" : "success" //or "error"
-              "code"   : "1"       // -1 打开页面失败
-              "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-          }
 
     - taobaoorder  打开淘宝订单页面
 
+        **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
+
           scheme: huigou://my/taobao-order
           webapp: webapp/my/taobao-order.html //默认对应的webapp页面
-          params: {
-              "type": "h5"|"native" //使用 native 还是 h5 打开页面
-              "webapp" : "webapp/home/taobaosearch.html" //是否替换默认的webapp地址
-          }
-          callback: {
-              "status" : "success" //or "error"
-              "code"   : "1"       // -1 打开页面失败
-              "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-          }
+
 
     - mallorder  打开商城订单列表页面
 
+        **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
+
           scheme: huigou://my/mall-order
           webapp: webapp/my/mall-order.html //默认对应的webapp页面
-          params: {
-              "type": "h5"|"native" //使用 native 还是 h5 打开页面
-              "webapp" : "webapp/my/mallorder.html" //是否替换默认的webapp地址
-          }
-          callback: {
-              "status" : "success" //or "error"
-              "code"   : "1"       // -1 打开页面失败
-              "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-          }
 
     - drawlist  打开体现记录页面
 
+        **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
+
           scheme: huigou://my/draw-list
           webapp: webapp/my/draw-list.html //默认对应的webapp页面
-          params: {
-              "type": "h5"|"native" //使用 native 还是 h5 打开页面
-              "webapp" : "webapp/my/drawlist.html" //是否替换默认的webapp地址
-          }
-          callback: {
-              "status" : "success" //or "error"
-              "code"   : "1"       // -1 打开页面失败
-              "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-          }
 
     - billdetail  打开金额明细页面
 
+        **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
+
           scheme: huigou://my/bill-detail
           webapp: webapp/my/bill-detail.html //默认对应的webapp页面
-          params: {
-              "type": "h5"|"native" //使用 native 还是 h5 打开页面
-              "webapp" : "webapp/my/billdetail.html" //是否替换默认的webapp地址
-          }
-          callback: {
-              "status" : "success" //or "error"
-              "code"   : "1"       // -1 打开页面失败
-              "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-          }
+
 
 ### 打开登录页面
 
-    调用 APP 登录页面
+  调用 APP 登录页面
+
+  **scheme 及对应的 webapp 默认页面, 参数及返回值 同上……**
+
     scheme: huigou://login
     webapp: webapp/login.html
-    callback: {
-        "status" : "success" //or "error"
-        "code"   : "1"       // -1 打开页面失败
-        "msg"    : "打开页面成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回
-    }
+
 
 ### 打开普通网页
 
-    使用杂化 web 打开网址
+    
+  **使用杂化 web 打开网址，对应scheme**
+
     scheme: huigou://hybridweb
+
+  ---
+
+  **可以传递的参数**
+    
     params: {
-        "url": "https://m.tbxzs.com/webapp/my/drawlist.html"
-        "param" : {
-            "a": "a"
-            "b": "b"
-         }//对应的参数
+        "url": "https%3a%2f%2fm.tbxzs.com%2fwebapp%2fmy%2fdrawlist.html%3fa%3da%26b%3db%26c%3dc"
     }
+
+  ---
+
+  **返回数据**
+
     callback: {
         "status" : "success" //or "error"
         "code"   : "1"       // -1 打开页面失败
@@ -304,8 +205,15 @@
 
 ### 使用百川打开商品或页面
 
+  **使用杂化 百川打开商品，对应scheme**
+
     调用 百川打开网页， url 和 itemid 至少提供一个，否则提示错误
     scheme: huigou://baichuanweb
+
+  ---
+
+  **可以传递的参数**
+
     params: {
         "url": url //需要使用百川的打开页面的网址, 如果没有网址，留空
         "itemid" : itemid //使用百川打开商品ID对应的商品页面，如果没有id 留空
@@ -314,6 +222,11 @@
             "s"   : "325"//超级返的特征码
          }//对应的参数，如 isv_code 参数
     }
+
+  ---
+
+  **返回数据**
+
     callback: {
         "status" : "success" //or "error"
         "code"   : "1"       // -1 打开页面失败 | -2 参数不正确
@@ -326,9 +239,16 @@
 
 - 调用百川的淘宝授权
 
+  **对应scheme**
+
       调用阿里百川的淘宝授权接口，只能用在百川内部（如切换百川当前的淘宝账号），不能用来作为账户登录
       scheme: huigou://baichuan/taobao-login
-      callback: {
+
+  ---
+
+  **返回数据**
+
+     callback: {
           "status" : "success" //or "error"
           "code"   : "1"       // -1 调用 scheme 失败 | 百川授权的 code
           "msg"    : "调用成功" // scheme 不能被识别，并且返回 native 获取的 scheme 返回 | 百川授权的 msg
@@ -337,8 +257,15 @@
       
 - 调用 QQ 登录授权
 
+  **对应scheme**
+
       调用qq的授权登录接口
       scheme: huigou://login/qq-login
+
+  ---
+
+  **返回数据**
+
       callback: {
           "status" : "success" //or "error"
           "code"   : "1"       // -1 调用 scheme 失败 | QQ 授权的 code
@@ -348,8 +275,15 @@
 
 - 调用微信登录授权（目前还没有集成）
 
+  **对应scheme**
+
       调用微信的授权登录接口
       scheme: huigou://login/weixin-login
+
+  ---
+
+  **返回数据**
+
       callback: {
           "status" : "success" //or "error"
           "code"   : "1"       // -1 调用 scheme 失败  | 微信授权的 code
@@ -359,8 +293,15 @@
 
 - 调用淘宝登录授权（目前还没有集成）
 
+  **对应scheme**
+
       调用淘宝的授权登录接口
       scheme: huigou://login/taobao-login
+
+  ---
+
+  **返回数据**
+
       callback: {
           "status" : "success" //or "error"
           "code"   : "1"       // -1 调用 scheme 失败 | 淘宝授权的 code
@@ -370,8 +311,15 @@
 
 ### 检查升级
 
+  **对应scheme**
+
       检查升级 安卓会调用 bugly 的检查升级接口，苹果的会调用检查更新接口，调用后会弹出相应的更新提示
       scheme: huigou://check-update
+
+  ---
+
+  **返回数据**
+
       callback: {
           "status" : "success" //or "error"
           "code"   : "1"       // -1 调用shceme 失败，不能识别的 | -2  已经是最新版本，需要更新
