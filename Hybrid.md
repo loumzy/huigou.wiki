@@ -9,6 +9,7 @@ topage为将要跳转的页面
 如果是H5,要求topage为一个完整的url;如果是native
 topage要求是native同事告诉h5的字符串,点击就能跳转到对应native页面
 hasnavigation为跳转后是否需要导航条,true为显示,false不显示,不传就为true
+closecurrentpage跳转到新页面后，是否需要关闭当前的页面,true为关闭,false不关闭,不传就为false
 animate为动画参数,可以没有该字段,可以取值为:
 none: 没有动画
 push: 新页面左进,旧页面左出
@@ -32,14 +33,14 @@ native 调用样式
 _.requestHybrid({
     tagname: 'forward',
     param: {
-        topage: 'home/taobao-search' // scheme 去掉 'huigou://'
-        type: 'native' 
-        params: {
+        topage: 'home/taobao-search', // scheme 去掉 'huigou://'
+        type: 'native',
+        param: {
             a: 'a'
             b: 'b'
-         }// 对应于 scheme 中的参数部分
+        },// 对应于 scheme 中的参数部分
         animate: 'push'
-    }
+    },
 
     callback: function (data) {
         scope.hideLoading();
