@@ -79,9 +79,9 @@ _.requestHybrid({
         topage: 'baichuan/rebate_super', // scheme 去掉 'huigou://'
         type: 'native',
         param: {
-            id: '150',
-            commission_rate: '5800',
-            jump_url: 'https://h5.m.taobao.com/awp/core/detail.htm?id=538645751273'
+            id: '65786',
+            commission_rate: '3050',
+            jump_url: 'https://s.click.taobao.com/55rRHnw?unid=app244027&notify=yes'
         },// 对应于 scheme 中的参数部分
         animate: 'push'
     },
