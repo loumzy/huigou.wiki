@@ -172,7 +172,7 @@ _.requestHybrid({
     }//当前版本没有回调
 })
 
-//打开淘宝订单列表页面
+//打开订单列表页面
 _.requestHybrid({
     tagname: 'forward',
     param: {
