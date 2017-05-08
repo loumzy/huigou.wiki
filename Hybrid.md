@@ -48,6 +48,27 @@ _.requestHybrid({
     }
 })
 
+/**
+调用非 hybrid webview
+*/
+_.requestHybrid({
+    tagname: 'forward',
+    param: {
+        topage: 'webview', // scheme 去掉 'huigou://'
+        type: 'native',
+        param: {
+            url: 'http://www.baidu.com'
+            title: '百度'
+        },// 对应于 scheme 中的参数部分
+        animate: 'push'
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }
+})
+
 ```
 
 
