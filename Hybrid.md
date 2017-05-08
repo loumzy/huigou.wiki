@@ -17,6 +17,8 @@ pop: 旧页面右出,新页面右进,
 present: 新页面从下面进来(这种时候页面默认从下面出去)
 */
 
+//打开 h5 页面
+//min support version 1.0
 _.requestHybrid({
     tagname: 'forward',
     param: {
@@ -32,6 +34,7 @@ native 调用样式
 */
 
 //百川打开，商品id打开
+//min support version 1.0
 _.requestHybrid({
     tagname: 'forward',
     param: {
@@ -51,6 +54,7 @@ _.requestHybrid({
 })
 
 //百川打开，打开网页
+//min support version 1.0
 _.requestHybrid({
     tagname: 'forward',
     param: {
@@ -89,6 +93,7 @@ _.requestHybrid({
 })
 
 //百川打开，通过商品的订单号打开
+//min support version 1.0
 _.requestHybrid({
     tagname: 'forward',
     param: {
@@ -107,6 +112,7 @@ _.requestHybrid({
 })
 
 //系统相关，检查更新
+//min support version 1.0
 _.requestHybrid({
     tagname: 'forward',
     param: {
@@ -122,6 +128,7 @@ _.requestHybrid({
 })
 
 //系统相关，检查切换淘宝打开方式
+//min support version 1.0
 _.requestHybrid({
     tagname: 'forward',
     param: {
@@ -140,6 +147,7 @@ _.requestHybrid({
 })
 
 //打开淘宝搜索页面
+//min support version 1.0
 _.requestHybrid({
     tagname: 'forward',
     param: {
@@ -155,6 +163,7 @@ _.requestHybrid({
 })
 
 //打开淘宝订单列表页面
+// support version 1.0
 _.requestHybrid({
     tagname: 'forward',
     param: {
@@ -173,6 +182,7 @@ _.requestHybrid({
 })
 
 //打开订单列表页面
+//min support version 1.0
 _.requestHybrid({
     tagname: 'forward',
     param: {
@@ -190,6 +200,7 @@ _.requestHybrid({
 /**
 调用非 hybrid webview
 */
+// min support version 1.0
 _.requestHybrid({
     tagname: 'forward',
     param: {
