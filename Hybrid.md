@@ -237,14 +237,13 @@ _.requestHybrid({
 */
 _.requestHybrid({
     tagname: 'share',
-    shareContent: {
-         type:'qq',
-         title:'我已经拿到557.24元网购返利，不知道这个你亏大了！',
-         content:'不要等到钱花光了才想着去省吃俭用。我使用惠购3年9个月，累计返利557.24元。',
-         logo:'https://static.tbxzs.com/v3/images/task_invite_summar_share_logo.png',
-         jumpurl:'http://m.v3.tbxzs.com/task/huigou_experience?code=NE6fQv'         
+    param: {
+        type:'qq',
+        title:'我已经拿到557.24元网购返利，不知道这个你亏大了！',
+        content:'不要等到钱花光了才想着去省吃俭用。我使用惠购3年9个月，累计返利557.24元。',
+        logo:'https://static.tbxzs.com/v3/images/task_invite_summar_share_logo.png',
+        jumpurl:'http://m.v3.tbxzs.com/task/huigou_experience?code=NE6fQv'   
     },
-
     callback: function (data) {
         scope.hideLoading();
         scope.$('.js-content').html(JSON.stringify(data));
