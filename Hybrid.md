@@ -224,7 +224,52 @@ _.requestHybrid({
 
 ```
 
+## 调用本地分享功能
+调用微信、qq 分享功能
 
+```javascript
+/*
+1. type: wechat 微信| wechattimeline 朋友圈 | qq QQ好友 | qzone QQ空间| urllink 复制链接
+2. title： 分享标题
+3. content ： 分享内容
+4. logo ：分享图标
+5. jumpurl ： 点击后跳转的网址
+*/
+_.requestHybrid({
+    tagname: 'share',
+    shareContent: {
+         type:'qq',
+         title:'我已经拿到557.24元网购返利，不知道这个你亏大了！',
+         content:'不要等到钱花光了才想着去省吃俭用。我使用惠购3年9个月，累计返利557.24元。',
+         logo:'https://static.tbxzs.com/v3/images/task_invite_summar_share_logo.png',
+         jumpurl:'http://m.v3.tbxzs.com/task/huigou_experience?code=NE6fQv'         
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }
+});
+
+```
+
+## 调用本地上传图片
+native 上传图片后，会给网页返回一个网址
+
+```javascript
+/*
+ 上传成功后会讲上传后返回的网址传递给网页
+*/
+_.requestHybrid({
+    tagname: 'uploadimage',
+    
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }
+});
+
+```
 
 ## header 组件
 控制导航栏的标题、左右按钮（图片，事件）、已经显示和隐藏
