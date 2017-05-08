@@ -54,11 +54,14 @@ _.requestHybrid({
 _.requestHybrid({
     tagname: 'forward',
     param: {
-        topage: 'webview', // scheme 去掉 'huigou://'
+        topage: 'web', // scheme 去掉 'huigou://'
         type: 'native',
         param: {
             url: 'http://www.baidu.com'
             title: '百度'
+            desc: '描述' //可选，主要用在有分享的页面
+            thumbmp: '图片' //可选，主要用在有分享的页面
+
         },// 对应于 scheme 中的参数部分
         animate: 'push'
     },
@@ -66,7 +69,7 @@ _.requestHybrid({
     callback: function (data) {
         scope.hideLoading();
         scope.$('.js-content').html(JSON.stringify(data));
-    }
+    }//当前版本没有回调
 })
 
 ```
