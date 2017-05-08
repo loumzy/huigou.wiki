@@ -30,14 +30,16 @@ _.requestHybrid({
 /*
 native 调用样式
 */
+
+//百川打开，商品id打开
 _.requestHybrid({
     tagname: 'forward',
     param: {
-        topage: 'home/taobao-search', // scheme 去掉 'huigou://'
+        topage: 'baichuan/item_detail', // scheme 去掉 'huigou://'
         type: 'native',
         param: {
-            a: 'a'
-            b: 'b'
+            id: '538645751273',
+            rate: '1200'
         },// 对应于 scheme 中的参数部分
         animate: 'push'
     },
@@ -45,7 +47,144 @@ _.requestHybrid({
     callback: function (data) {
         scope.hideLoading();
         scope.$('.js-content').html(JSON.stringify(data));
-    }
+    }//当前版本没有回调
+})
+
+//百川打开，打开网页
+_.requestHybrid({
+    tagname: 'forward',
+    param: {
+        topage: 'baichuan/web', // scheme 去掉 'huigou://'
+        type: 'native',
+        param: {
+            url: 'https://h5.m.taobao.com/awp/core/detail.htm?id=538645751273'
+        },// 对应于 scheme 中的参数部分
+        animate: 'push'
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }//当前版本没有回调
+})
+
+//百川打开，打开超高返
+_.requestHybrid({
+    tagname: 'forward',
+    param: {
+        topage: 'baichuan/rebate_super', // scheme 去掉 'huigou://'
+        type: 'native',
+        param: {
+            id: '150',
+            commission_rate: '5800',
+            jump_url: 'https://h5.m.taobao.com/awp/core/detail.htm?id=538645751273'
+        },// 对应于 scheme 中的参数部分
+        animate: 'push'
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }//当前版本没有回调
+})
+
+//百川打开，通过商品的订单号打开
+_.requestHybrid({
+    tagname: 'forward',
+    param: {
+        topage: 'baichuan/order_detail', // scheme 去掉 'huigou://'
+        type: 'native',
+        param: {
+            orderid: '150'
+        },// 对应于 scheme 中的参数部分
+        animate: 'push'
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }//当前版本没有回调
+})
+
+//系统相关，检查更新
+_.requestHybrid({
+    tagname: 'forward',
+    param: {
+        topage: 'system/check_update', // scheme 去掉 'huigou://'
+        type: 'native',
+        animate: 'push'
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }//当前版本没有回调
+})
+
+//系统相关，检查切换淘宝打开方式
+_.requestHybrid({
+    tagname: 'forward',
+    param: {
+        topage: 'system/aliopentype', // scheme 去掉 'huigou://'
+        type: 'native',
+        param: {
+            type: 'native' //h5
+        },// 对应于 scheme 中的参数部分
+        animate: 'push'
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }//当前版本没有回调
+})
+
+//打开淘宝搜索页面
+_.requestHybrid({
+    tagname: 'forward',
+    param: {
+        topage: 'taobao_Search', // scheme 去掉 'huigou://'
+        type: 'native',
+        animate: 'push'
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }//当前版本没有回调
+})
+
+//打开淘宝订单列表页面
+_.requestHybrid({
+    tagname: 'forward',
+    param: {
+        topage: 'my/order_lists', // scheme 去掉 'huigou://'
+        type: 'native',
+        param: {
+            type: 'taobao' //mall
+        },// 对应于 scheme 中的参数部分
+        animate: 'push'
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }//当前版本没有回调
+})
+
+//打开淘宝订单列表页面
+_.requestHybrid({
+    tagname: 'forward',
+    param: {
+        topage: 'my/shop_cart', // scheme 去掉 'huigou://'
+        type: 'native',
+        animate: 'push'
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }//当前版本没有回调
 })
 
 /**
