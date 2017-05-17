@@ -287,6 +287,7 @@ _.requestHybrid({
     }
 });
 
+// min support version 1.0
 /*
 更新header
 left与right参数说明:
@@ -304,34 +305,51 @@ subtitle为字符串,可以为空,设置了就具有子标题
 callback点击标题的时候执行的回调,可以为空
 lefticon,righticon为标题左右图标,为一个url地址
  */
+
+/* // min support version iOS1.0， android2.0
+statusBarStyle: default 默认，状态栏字体为黑色| black 状态栏字体为白色， 只对 iOS起作用
+naviBarColor: 导航栏颜色 16进制字符串，如 'FFFFFF' 
+*/
 _.requestHybrid({
     tagname: 'updateheader',
-    left: [
-        {
-            tagname: 'back',
-            icon: '...',
-            callback: function () {
-                this.showToast('图标读取线上资源');
+    param: {
+       statusBarStyle:'default'
+       naviBarColor: 'FFFFFF'
+       left: [
+            {
+                tagname: 'back',
+                icon: '...',
+                callback: function () {
+                   this.showToast('图标读取线上资源');
+                }
+             }
+        ],
+        title: {
+            tagname: 'title',
+            title: 'title',
+            color:'FF0000'
+            subtitle: '',
+            lefticon : '',
+            righticon : '',
+            callback: function(){}
+        },
+        right: [
+            {
+                tagname: 'search',
+                icon: '...',
+                callback: function () {
+                    this.showToast('图标读取线上资源');
+                }
             }
-        }
-    ],
-    title: {
-        tagname: 'title',
-        title: 'title',
-        subtitle: '',
-        lefticon : '',
-        righticon : '',
-        callback: function(){}
-    },
-    right: [
-        {
-            tagname: 'search',
-            icon: '...',
-            callback: function () {
-                this.showToast('图标读取线上资源');
-            }
-        }
-    ]
+        ]
+
+     },
+
+     callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+     }
+    
 });
 
 ```
