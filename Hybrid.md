@@ -309,6 +309,8 @@ lefticon,righticon为标题左右图标,为一个url地址
 /* // min support version iOS1.0， android2.0
 statusBarStyle: default 默认，状态栏字体为黑色| black 状态栏字体为白色， 只对 iOS起作用
 naviBarColor: 导航栏颜色 16进制字符串，如 'FFFFFF' 
+showNaviBar: 'true' 是否显示导航栏 true 显示 | false 隐藏
+
 */
 _.requestHybrid({
     tagname: 'updateheader',
