@@ -314,6 +314,7 @@ _.requestHybrid({
     tagname: 'updateheader',
     param: {
        statusBarStyle:'default'
+       showNaviBar: 'true'
        naviBarColor: 'FFFFFF'
        left: [
             {
