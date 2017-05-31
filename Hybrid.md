@@ -307,17 +307,18 @@ lefticon,righticon为标题左右图标,为一个url地址
  */
 
 /* // min support version iOS1.0， android2.0
-statusBarStyle: default 默认，状态栏字体为黑色| black 状态栏字体为白色， 只对 iOS起作用
+statusBarStyle: default 默认，状态栏字体为黑色 只对 iOS有效 | black 状态栏字体为白色，只对 iOS有效 | hide 隐藏状态栏
+statusBarColor: 状态栏颜色 16进制字符串，如 '000000' 只对 android 有效，不要设置为白色，
 naviBarColor: 导航栏颜色 16进制字符串，如 'FFFFFF' 
 showNaviBar: 'true' 是否显示导航栏 true 显示 | false 隐藏
-
 */
 _.requestHybrid({
     tagname: 'updateheader',
     param: {
-       statusBarStyle:'default'
-       showNaviBar: 'true'
-       naviBarColor: 'FFFFFF'
+       statusBarStyle:'default',
+       statusBarColor:'000000',
+       showNaviBar: 'true',
+       naviBarColor: 'FFFFFF',
        left: [
             {
                 tagname: 'back',
