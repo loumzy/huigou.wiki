@@ -270,6 +270,32 @@ _.requestHybrid({
 
 ```
 
+## 调用拨打电话
+
+```javascript
+/*
+ 调用拨打电话功能
+*/
+_.requestHybrid({
+    tagname: 'dialPhone',
+    param: {
+        phoneNum:'13256838127' 
+    },
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }
+});
+
+/*
+调用成功
+{"data":"{"status":"success"}","code":200}
+
+调用失败
+{"data":"{"status":"error", "msg":errormsg}","code":200}
+
+```
+
 ## header 组件
 控制导航栏的标题、左右按钮（图片，事件）、已经显示和隐藏
 
