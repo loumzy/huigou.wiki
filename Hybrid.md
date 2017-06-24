@@ -271,7 +271,7 @@ _.requestHybrid({
 ```
 
 ## 调用拨打电话
-
+// min support version 3.0
 ```javascript
 /*
  调用拨打电话功能
