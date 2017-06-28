@@ -1,3 +1,15 @@
+## 杂化时返回的结果，基本结果，待补充
+
+```
+HybridRequestSuccess = 200
+HybridRequestNetworkConnectedError = -1000
+HybridRequestParameterError = -1001
+HybridRequestUserNotLoginError = -1002
+HybridRequestUserShareError = -1003
+HybridRequestUploadImageFail = -1004
+```
+
+
 ## forword 
 控制页面之间的跳转，已经相应的页面跳转动画
 
