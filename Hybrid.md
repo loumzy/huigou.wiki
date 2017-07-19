@@ -434,6 +434,88 @@ _.requestHybrid({
 
 ```
 
+## 登录
+用来通过 验证码， qq， 人人登录
+
+```javascript
+/*
+
+    String type;  //"qq","renren","password","verify_code" 四种不同类型登录
+    HashMap<String, String> param;// 当使用 "password","verify_code" 需要根据接口要求传入相应参数， "qq","renren"不需要传入参数
+
+
+*/
+_.requestHybrid({
+    tagname: 'login',
+    param: {
+        type: 'verify_code',
+        param: {
+              'username': mobile, //用户名，这里是手机号
+              'verify_code': verify_code,
+              'type': 'verify_code'
+        }
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }
+});
+
+```
+
+
+## 信息本地存储及用户信息读写
+用来通过存储分为杂化信息存储和读写， 部分用户信息的读写
+
+```javascript
+/*
+ *  可以读取的用户信息
+ *  "uid", "username", "avatar", "gender", "money", "jifenbao",
+ *  "amoney","amoney2", "tbusername", "dengji","alipay", "mobile", "regtime", "backstatus",
+ *  "wid", "wx_name", "rr_id", "openid", "loginnum", "lastlogintime",
+ *  "lasttixian", "qq", "email", "recommend_num", "total_reward",
+ *
+ *  type // "store", "read" 分为读和存储
+ *
+*/
+
+//读取
+_.requestHybrid({
+    tagname: 'storage',
+    param: {
+        type: 'store',
+        readParam: ['uid','username']
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }
+});
+
+
+//写入
+_.requestHybrid({
+    tagname: 'storage',
+    param: {
+        type: 'store',
+        saveParam: {
+              'uid': 244027, //用户名，这里是手机号
+              'usename': lou
+        }
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }
+});
+
+```
+
+
+
 ## 拉取增量包
 提前下载 webapp 的网页、js、css 等文件
 
