@@ -476,7 +476,7 @@ _.requestHybrid({
  *  "wid", "wx_name", "rr_id", "openid", "loginnum", "lastlogintime",
  *  "lasttixian", "qq", "email", "recommend_num", "total_reward",
  *
- *  type // "store", "read" 分为读和存储
+ *  type // "store", "read", "delete" 分为读和存储
  *
 */
 
@@ -484,8 +484,8 @@ _.requestHybrid({
 _.requestHybrid({
     tagname: 'storage',
     param: {
-        type: 'store',
-        readParam: ['uid','username']
+        type: 'read',
+        keys: ['uid','username']
     },
 
     callback: function (data) {
@@ -511,6 +511,22 @@ _.requestHybrid({
         scope.$('.js-content').html(JSON.stringify(data));
     }
 });
+
+
+//删除 可以删除除用户信息外杂化存储的数据
+_.requestHybrid({
+    tagname: 'storage',
+    param: {
+        type: 'delete',
+        keys: ['key1','key2']
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }
+});
+
 
 ```
 
