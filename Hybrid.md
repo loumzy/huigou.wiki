@@ -536,6 +536,49 @@ _.requestHybrid({
 
 
 
+## 剪贴板的使用
+读取剪贴板，写入剪贴板
+
+```javascript
+/*
+ *  clipText 需要写入的内容
+ *  type // "write", "read"
+ *
+*/
+
+//读取
+_.requestHybrid({
+    tagname: 'clipboard',
+    param: {
+        type: 'read'
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }
+});
+
+
+//写入
+_.requestHybrid({
+    tagname: 'clipboard',
+    param: {
+        type: 'write',
+        clipText: 'clipText test'
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }
+});
+
+
+```
+
+
+
 ## 拉取增量包
 提前下载 webapp 的网页、js、css 等文件
 
