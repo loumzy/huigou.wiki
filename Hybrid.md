@@ -35,6 +35,8 @@ _.requestHybrid({
     tagname: 'forward',
     param: {
         topage: 'http://www.tbxzs.com',
+        themeColor : 'FFFFFF',
+        pageTitle : '',
         type: 'h5',
         animate: 'push'
     }
