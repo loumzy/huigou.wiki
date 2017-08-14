@@ -601,7 +601,7 @@ _.requestHybrid({
     tagname: 'permission',
     param: {
         action : 'check',
-        type: 'Notifications'
+        type: 'Notifications'//当action 为 request 可以不填写，打开的统一为设置页面
     },
 
     callback: function (data) {
