@@ -584,25 +584,15 @@ _.requestHybrid({
 
 ```javascript
 /*
- * 检查的权限
+ * 检查的权限及打开权限设置页面
  *
- * "Notifications"
- * "Camera"
- * "Photos"
- * "LocationAlways"
- * "LocationInUse"
- * "Contacts"
- * "Microphone"
- * "Bluetooth"
- * "Motion"
- * "Reminders"
- * "Events"
+ * action //check 检查权限是否打开  request 打开权限设置页面
  *
- * 返回值
- * "Authorized"
- * "Unauthorized"
- * return "Unknown"
- * return "Disabled"
+ *  type //可以申请的权限类型 "Notifications" | "Camera" | "Photos" |"LocationAlways" | "LocationInUse"
+ *         "Contacts" | "Microphone" | "Bluetooth" | "Motion" | "Reminders" | "Events"
+ *
+ * 返回值， 如果返回值为 Unsupport 请求的权限不被支持
+ * "Authorized" | "Unauthorized" | "Unknown" | "Disabled" | "Unsupport"
  *
 */
 
@@ -610,6 +600,7 @@ _.requestHybrid({
 _.requestHybrid({
     tagname: 'permission',
     param: {
+        action : 'check',
         type: 'Notifications'
     },
 
