@@ -579,6 +579,65 @@ _.requestHybrid({
 
 
 
+## 检查申请权限
+
+
+```javascript
+/*
+ * 检查的权限
+ *
+ * "Notifications"
+ * "Contacts"
+ * "Events"
+ * "LocationAlways"
+ * "LocationInUse"
+ * "Microphone"
+ * "Camera"
+ * "Photos"
+ * "Reminders"
+ * "Bluetooth"
+ * "Motion"
+ *
+ * 返回值
+ * "Authorized"
+ * "Unauthorized"
+ * return "Unknown"
+ * return "Disabled"
+ *
+*/
+
+//读取
+_.requestHybrid({
+    tagname: 'clipboard',
+    param: {
+        type: 'read'
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }
+});
+
+
+//写入
+_.requestHybrid({
+    tagname: 'clipboard',
+    param: {
+        type: 'write',
+        clipText: 'clipText test'
+    },
+
+    callback: function (data) {
+        scope.hideLoading();
+        scope.$('.js-content').html(JSON.stringify(data));
+    }
+});
+
+
+```
+
+
 ## 拉取增量包
 提前下载 webapp 的网页、js、css 等文件
 
