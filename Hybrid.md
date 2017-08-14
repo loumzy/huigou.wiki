@@ -587,16 +587,16 @@ _.requestHybrid({
  * 检查的权限
  *
  * "Notifications"
- * "Contacts"
- * "Events"
- * "LocationAlways"
- * "LocationInUse"
- * "Microphone"
  * "Camera"
  * "Photos"
- * "Reminders"
+ * "LocationAlways"
+ * "LocationInUse"
+ * "Contacts"
+ * "Microphone"
  * "Bluetooth"
  * "Motion"
+ * "Reminders"
+ * "Events"
  *
  * 返回值
  * "Authorized"
@@ -608,24 +608,9 @@ _.requestHybrid({
 
 //读取
 _.requestHybrid({
-    tagname: 'clipboard',
+    tagname: 'permission',
     param: {
-        type: 'read'
-    },
-
-    callback: function (data) {
-        scope.hideLoading();
-        scope.$('.js-content').html(JSON.stringify(data));
-    }
-});
-
-
-//写入
-_.requestHybrid({
-    tagname: 'clipboard',
-    param: {
-        type: 'write',
-        clipText: 'clipText test'
+        type: 'Notifications'
     },
 
     callback: function (data) {
