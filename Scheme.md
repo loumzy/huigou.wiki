@@ -54,7 +54,6 @@
 
 
  taobaoMiddlePage //打开淘宝商品详情，中间页面
-
  参数
    url              中间页网址，需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
    commission_rate  商品返利比例
