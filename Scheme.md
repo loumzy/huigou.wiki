@@ -35,7 +35,10 @@
 
  base //基本页面
  参数
-     url              打开页面的地址，需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+     url              打开页面的地址，
+                      需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+                      需要 sign 信息时，请使用标识，hgsign，客户端会做替换为 uid + session_key 的md5签名
+
      title            页面标题，可选 
      description      页面介绍，用于分享，可选
      logo             页面logo，用于分享， 可选
@@ -49,13 +52,19 @@
 
  taobaoSearchdegradation //淘宝搜索降级
  参数
-    url          降级的网址，需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+    url          降级的网址
+                 需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+                 需要 sign 信息时，请使用标识，hgsign，客户端会做替换为 uid + session_key 的md5签名
+
     queryString  搜索内容
 
 
  taobaoMiddlePage //打开淘宝商品详情，中间页面
  参数
-   url              中间页网址，需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+   url              中间页网址，
+                    需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+                    需要 sign 信息时，请使用标识，hgsign，客户端会做替换为 uid + session_key 的md5签名
+
    commission_rate  商品返利比例
    open_iid         商品 id
 
