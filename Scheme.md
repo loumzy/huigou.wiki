@@ -33,40 +33,40 @@
 
  page_uri:类别及说明
 
- base //基本页面
- 参数
-     url              打开页面的地址，
-                      需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
-                      需要 sign 信息时，请使用标识，hgsign，客户端会做替换为 uid + session_key 的md5签名
+ 1. base //基本页面
+    参数
+       url              打开页面的地址，
+                        需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+                        需要 sign 信息时，请使用标识，hgsign，客户端会做替换为 uid + session_key 的md5签名
 
-     title            页面标题，可选 
-     description      页面介绍，用于分享，可选
-     logo             页面logo，用于分享， 可选
+       title            页面标题，可选 
+       description      页面介绍，用于分享，可选
+       logo             页面logo，用于分享， 可选
 
- mallDetail //商城页面
- 参数
-    mid               商城id
-    name              商城名字
-    commission_rate   商城返利比例
-
-
- taobaoSearchdegradation //淘宝搜索降级
- 参数
-    url          降级的网址
-                 需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
-                 需要 sign 信息时，请使用标识，hgsign，客户端会做替换为 uid + session_key 的md5签名
-
-    queryString  搜索内容
+ 2. mallDetail //商城页面
+    参数
+      mid               商城id
+      name              商城名字
+      commission_rate   商城返利比例
 
 
- taobaoMiddlePage //打开淘宝商品详情，中间页面
- 参数
-   url              中间页网址，
+ 3. taobaoSearchdegradation //淘宝搜索降级
+    参数
+       url          降级的网址
                     需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
                     需要 sign 信息时，请使用标识，hgsign，客户端会做替换为 uid + session_key 的md5签名
 
-   commission_rate  商品返利比例
-   open_iid         商品 id
+       queryString  搜索内容
+
+
+ 4. taobaoMiddlePage //打开淘宝商品详情，中间页面
+    参数
+      url              中间页网址，
+                       需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+                       需要 sign 信息时，请使用标识，hgsign，客户端会做替换为 uid + session_key 的md5签名
+
+      commission_rate  商品返利比例
+      open_iid         商品 id
 
 
 
@@ -75,27 +75,27 @@
  page_uri:类别及说明
  
  
- itemId //商品详情页
- 参数 
-    isv_code     需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
-    itemId 商品id
+ 1. itemId //商品详情页
+    参数 
+       isv_code     需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+       itemId 商品id
 
                         
- url  //商品详情页
- 参数
-    isv_code    需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
-    url         需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+ 2. url  //商品详情页
+    参数
+       isv_code    需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+       url         需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
 
                                 
- cart //购物车
+ 3. cart //购物车
 
 
- tmallChaoShi //天猫超市
+ 4. tmallChaoShi //天猫超市
 
 
- orderDetail //订单详情页
- 参数 
-    orderId 订单id                         
+ 5. orderDetail //订单详情页
+    参数 
+       orderId 订单id                         
 
 
 
