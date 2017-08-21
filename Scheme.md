@@ -8,6 +8,8 @@
  extra_param  //打开页面时，需要传递给页面的参数
  *****************************  native   *****************************
 
+ page_uri:类别及说明
+
  localLogin                                  // 调用原生的登录页面
  login                                       // 调用 hybrid 登录
  systemSetting                               // 打开系统设置页面
@@ -29,24 +31,71 @@
 
 *****************************  webview   *****************************
 
- base //参数 url，title，description，logo，
- mallDetail //mid，name，commission_rate;
- taobaoSearchdegradation //参数url, queryString
- taobaoMiddlePage //参数 url，commission_rate， open_iid
+ page_uri:类别及说明
+
+ base //基本页面
+ 参数
+     url              打开页面的地址，需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+     title            页面标题 
+     description      页面介绍，用于分享
+     logo             页面logo，用于分享
+
+ mallDetail //商城页面
+ 参数
+    mid               商城id
+    name              商城名字
+    commission_rate   商城返利比例
+
+
+ taobaoSearchdegradation //淘宝搜索降级
+ 参数
+    url          降级的网址，需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+    queryString  搜索内容
+
+
+ taobaoMiddlePage //打开淘宝商品详情，中间页面
+
+ 参数
+   url              中间页网址，需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+   commission_rate  商品返利比例
+   open_iid         商品 id
 
 
 
 *****************************  baichuan   *****************************
- itemId //参数 isv_code，itemId 商品id                        商品详情页
- url   //参数 isv_code，url                                  商品详情页
- cart                                                       //购物车
- tmallChaoShi                                               //天猫超市
- orderDetail   //参数 orderId 订单 id                         //订单详情页
+
+ page_uri:类别及说明
+ 
+ 
+ itemId //商品详情页
+ 参数 
+    isv_code     需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+    itemId 商品id
+
+                        
+ url  //商品详情页
+ 参数
+    isv_code    需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+    url         需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
+
+                                
+ cart //购物车
+
+
+ tmallChaoShi //天猫超市
+
+
+ orderDetail //订单详情页
+ 参数 
+    orderId 订单id                         
 
 
 
 *****************************  hybrid   *****************************
- url   //参数 url                                  商品详情页
+
+ page_uri:类别及说明
+
+ url   //参数 url      
 
 
 
@@ -56,4 +105,3 @@ huigou://jump_type/page_uri?extra_param=urlencode_param
 事例：huigou://baichuan/itemId?extra_param=urlencode{isv_code=code, itemId=id}
 
 ```
-
