@@ -36,9 +36,9 @@
  base //基本页面
  参数
      url              打开页面的地址，需要 uid 信息时，请使用标识，hguid，客户端会做替换为 app + uid
-     title            页面标题 
-     description      页面介绍，用于分享
-     logo             页面logo，用于分享
+     title            页面标题，可选 
+     description      页面介绍，用于分享，可选
+     logo             页面logo，用于分享， 可选
 
  mallDetail //商城页面
  参数
@@ -94,7 +94,12 @@
 
  page_uri:类别及说明
 
- url   //参数 url      
+ url   
+ 参数
+    url                    对应的网址
+    title                  页面的标题，可选
+    titleColor             页面标题的颜色，可选
+    navigationBarColor     导航栏的颜色， 可选
 
 
 
