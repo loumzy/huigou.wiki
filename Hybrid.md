@@ -1,12 +1,20 @@
 ## 杂化时返回的结果，基本结果，待补充(还未上线)
 
 ```
-HybridRequestSuccess = 200
-HybridRequestNetworkConnectedError = -1000
-HybridRequestParameterError = -1001
-HybridRequestUserNotLoginError = -1002
-HybridRequestUserShareError = -1003
-HybridRequestUploadImageFail = -1004
+    HybridRequestSuccess = 200
+    HybridRequestCommonError = -998
+    HybridRequestPermissionDenied = -999
+    HybridRequestNetworkConnectedError = -1000
+    HybridRequestParameterError = -1001
+    HybridRequestUserNotLoginError = -1002
+    HybridRequestUserShareError = -1003
+    HybridRequestUploadImageFail = -1004
+    HybridRequestParseDataError = -1005
+    HybridRequestLoginError = -1006
+    HybridRequestRenrenLoginError = -1007
+    HybridRequestDeviceSupportError = -1008
+    HybridRequestPasswordLoginError = -1009
+    HybridRequestClipboardError = -1010
 ```
 
 
